@@ -19,7 +19,7 @@ use Illuminate\Notifications\Notifiable;
     'birthdate',
     'report_subject',
     'country',
-    'phone',
+    'phone_number',
     'email',
     'is_visible',
     'step',
