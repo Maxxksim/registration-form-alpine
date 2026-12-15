@@ -22,7 +22,7 @@
             Share to Twitter
         </a>
 
-        <a href="/members" class="{{ $baseBtn }} {{ $secondary }}">
+        <a href="{{ route('members.index') }}" class="{{ $baseBtn }} {{ $secondary }}">
             All members (<span x-text="countMembers"></span>)
         </a>
 

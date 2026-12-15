@@ -42,7 +42,7 @@ class StepController extends Controller
 
         $request->session()->put(['currentStep' => 'two', 'userData' => $user->getAttributes()]);
 
-        return response()->json(['step' => 'two'], Response::HTTP_OK);
+        return response()->json(['currentStep' => 'two'], Response::HTTP_OK);
     }
 
     public function stepTwo(UserDetailRequest $request): JsonResponse
@@ -62,10 +62,10 @@ class StepController extends Controller
 
         $user->details()->create($data);
 
-        $request->session()->put('currentStep', 'thanks');
+        $request->session()->put('currentStep', 'sharing');
 
         return response()->json([
-            'step' => 'sharing',
+            'currentStep' => 'sharing',
             'countMembers' => User::membersCount(),
         ], Response::HTTP_OK);
     }

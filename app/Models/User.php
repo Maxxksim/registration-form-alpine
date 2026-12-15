@@ -38,7 +38,7 @@ class User extends Authenticatable
 
     public function details(): HasOne
     {
-        return $this->hasOne(UserDetail::class);
+        return $this->hasOne(UserDetail::class)->withDefault();
     }
 
     #[Scope]

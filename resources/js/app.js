@@ -23,38 +23,41 @@ Alpine.data('steps', (initData) => ({
     }
 
     const form = event.target
-
     this.sending = true
     this.errors = {}
 
     try {
       const response = await fetch(form.action, {
         method: 'POST',
-        headers: {
-          'Accept': 'application/json',
-        },
+        headers: { 'Accept': 'application/json' },
         body: new FormData(form),
       })
-
       const data = await response.json()
 
-      if (!response.ok) {
-        this.errors = data.errors
+      if (response.status === 422) {
+        this.errors = data.errors ?? {}
         return
       }
 
-      this.currentStep = data.step
-
-      if (data.step === 'thanks') {
-        this.countMembers = data.countMembers
+      if(!response.ok) {
+        return
       }
+
+      this.setResult(data)
     } catch (error) {
       console.error(error)
     } finally {
       this.sending = false
     }
-  }
-  ,
+  },
+
+  setResult (data) {
+    for (const field of Object.keys(initData)) {
+      if (Object.hasOwn(data, field)) {
+        this[field] = data[field]
+      }
+    }
+  },
 
   choosePhoto (event) {
     const input = event.target

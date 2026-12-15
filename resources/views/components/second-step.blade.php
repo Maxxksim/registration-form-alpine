@@ -22,7 +22,7 @@
 
         <button type="button" x-show="hasPhoto" x-cloak aria-label="Remove photo"
                 @click="cancelPhoto()"
-                class="absolute bottom-[4px] right-0 z-20 text-red-400 hover:text-red-300
+                class="absolute bottom-1 right-0 z-20 text-red-400 hover:text-red-300
                 transition-colors w-11 h-11 flex items-center justify-center">
             <x-cancel-btn/>
         </button>
