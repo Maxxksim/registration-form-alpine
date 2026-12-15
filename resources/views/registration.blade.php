@@ -84,6 +84,7 @@
                 Next
             </button>
         </form>
+        <x-step-thanks x-show="currentStep === 'thanks'" x-cloak/>
     </div>
 </section>
 </body>
