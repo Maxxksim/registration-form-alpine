@@ -17,7 +17,7 @@ return new class extends Migration {
             $table->date('birthdate');
             $table->string('report_subject');
             $table->string('country', 100);
-            $table->string('phone_number', 20);
+            $table->string('phone', 20);
             $table->string('email')->unique();
             $table->boolean('is_visible')->default(true);
             $table->string('password')->nullable();

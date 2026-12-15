@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -19,10 +18,9 @@ use Illuminate\Notifications\Notifiable;
     'birthdate',
     'report_subject',
     'country',
-    'phone_number',
+    'phone',
     'email',
     'is_visible',
-    'step',
 ])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
@@ -47,5 +45,10 @@ class User extends Authenticatable
     protected function visible(Builder $query): void
     {
         $query->where('is_visible', true);
+    }
+
+    public static function membersCount(): int
+    {
+        return static::query()->visible()->count();
     }
 }
