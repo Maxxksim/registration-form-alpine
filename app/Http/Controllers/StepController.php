@@ -65,7 +65,7 @@ class StepController extends Controller
         $request->session()->put('currentStep', 'thanks');
 
         return response()->json([
-            'step' => 'thanks',
+            'step' => 'sharing',
             'countMembers' => User::membersCount(),
         ], Response::HTTP_OK);
     }
