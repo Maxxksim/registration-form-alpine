@@ -34,12 +34,8 @@ Alpine.data('steps', (initData) => ({
 
       const data = await response.json()
 
-      if (response.status === 422) {
-        this.errors = data.errors
-        return
-      }
-
       if (!response.ok) {
+        this.errors = data.errors
         return
       }
 
@@ -87,10 +83,10 @@ Alpine.data('datePicker', () => ({
 
 Alpine.data('phoneInput', (country) => ({
   init () {
-    const input = this.$el
+    const phoneInput = this.$el
     const iti = intlTelInput(this.$el, {
       initialCountry: country,
-      hiddenInputs: () => ({ phone: 'phone_number' }),
+      customPlaceholder: () => 'Enter your number',
       classNames: {
         input: 'border rounded-md w-full px-3 py-2 text-white bg-gray-800',
         container: 'w-full block z-20',
@@ -100,7 +96,19 @@ Alpine.data('phoneInput', (country) => ({
       formatAsYouType: true,
     })
 
+    const hiddenPhoneInput = document.createElement('input')
+    hiddenPhoneInput.type = 'hidden'
+    hiddenPhoneInput.name = phoneInput.name
+    phoneInput.removeAttribute('name')
+    phoneInput.after(hiddenPhoneInput)
 
+    const updateHiddenInput = () => {
+      hiddenPhoneInput.value = iti.getNumber()
+    }
+
+    phoneInput.addEventListener('input', updateHiddenInput)
+    phoneInput.addEventListener('countrychange', updateHiddenInput)
+    iti.promise.then(updateHiddenInput)
   },
 }))
 
