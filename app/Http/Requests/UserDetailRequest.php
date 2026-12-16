@@ -2,18 +2,13 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
+use App\Models\UserDetail;
+use Illuminate\Support\Arr;
 
-class UserDetailRequest extends FormRequest
+class UserDetailRequest extends BaseUserRequest
 {
     public function rules(): array
     {
-        return [
-            'company' => ['nullable', 'string', 'max:255'],
-            'position' => ['nullable', 'string', 'max:255'],
-            'about_me' => ['nullable', 'string', 'max:500'],
-            'photo' => ['nullable', 'file', 'image', 'mimes:png,jpeg,webp', 'max:3072'],
-        ];
+        return Arr::only(parent::rules(), (new UserDetail())->getFillable());
     }
 }
