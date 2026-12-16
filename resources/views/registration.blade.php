@@ -4,12 +4,12 @@
         <x-container class=" flex flex-col items-center">
             <x-map/>
 
-            <x-first-step x-show="currentStep === 'one'" x-cloak
+            <x-steps.first-step x-show="currentStep === 'one'" x-cloak
                           :countries="$countries" :initCountry="$initCountry" :userData="$userData"/>
 
-            <x-second-step x-show="currentStep === 'two'" x-cloak :userData="$userData"/>
+            <x-steps.second-step x-show="currentStep === 'two'" x-cloak :userData="$userData"/>
 
-            <x-sharing-step x-show="currentStep === 'sharing'" x-cloak/>
+            <x-steps.sharing-step x-show="currentStep === 'sharing'" x-cloak/>
         </x-container>
     </section>
 </x-app>
