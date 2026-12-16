@@ -6,7 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Symfony\Component\Intl\Countries;
 
-class BaseUserRequest extends FormRequest
+class BaseMemberRequest extends FormRequest
 {
     public function rules(): array
     {

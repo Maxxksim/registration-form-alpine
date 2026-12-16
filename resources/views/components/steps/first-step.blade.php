@@ -1,33 +1,33 @@
-@props(['countries', 'initCountry', 'userData' => []])
+@props(['countries', 'initCountry', 'memberData' => []])
 
 <form {{ $attributes }} @submit.prevent="post"
       method="POST" action="{{ route('steps.one.store') }}"
       class="mt-10 grid grid-cols-[minmax(0,300px)] gap-5 items-end lg:grid-cols-[repeat(3,minmax(0,300px))]">
     @csrf
     <x-input name="first_name" label="First name" :maxlength="100"
-             :value="$userData['first_name'] ?? ''"/>
+             :value="$memberData['first_name'] ?? ''"/>
 
     <x-input name="last_name" label="Last name" :maxlength="100"
-             :value="$userData['last_name'] ?? ''"/>
+             :value="$memberData['last_name'] ?? ''"/>
 
-    <x-datepicker name="birthdate" label="Birthdate" :value="$userData['birthdate'] ?? ''"/>
+    <x-datepicker name="birthdate" label="Birthdate" :value="$memberData['birthdate'] ?? ''"/>
 
     <x-input type="textarea" name="report_subject" label="Report subject" :maxlength="255"
-             :value="$userData['report_subject'] ?? ''"/>
+             :value="$memberData['report_subject'] ?? ''"/>
 
     <x-input placeholder="Select your country" type="select" name="country" label="Country">
         @foreach ($countries as $countryName)
             <option value="{{ $countryName }}"
-                    @selected(($userData['country'] ?? '') === $countryName)>
+                    @selected(($memberData['country'] ?? '') === $countryName)>
                 {{ $countryName }}
             </option>
         @endforeach
     </x-input>
 
-    <x-phone name="phone" label="Phone" :country="$initCountry" :value="$userData['phone'] ?? ''"/>
+    <x-phone name="phone" label="Phone" :country="$initCountry" :value="$memberData['phone'] ?? ''"/>
 
     <x-input type="email" name="email" label="Email" :maxlength="255"
-             :value="$userData['email'] ?? ''"/>
+             :value="$memberData['email'] ?? ''"/>
 
     <button :disabled="sending"
             class="w-full h-11 rounded-md font-bold text-gray-700 bg-blue-200 hover:bg-blue-50

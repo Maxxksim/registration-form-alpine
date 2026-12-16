@@ -5,9 +5,9 @@
             <x-map/>
 
             <x-steps.first-step x-show="currentStep === 'one'" x-cloak
-                                :countries="$countries" :initCountry="$initCountry" :userData="$userData"/>
+                                :countries="$countries" :initCountry="$initCountry" :memberData="$memberData"/>
 
-            <x-steps.second-step x-show="currentStep === 'two'" x-cloak :userData="$userData"/>
+            <x-steps.second-step x-show="currentStep === 'two'" x-cloak :memberData="$memberData"/>
 
             <x-steps.sharing-step x-show="currentStep === 'sharing'" x-cloak/>
         </x-container>

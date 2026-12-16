@@ -12,16 +12,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable([
-    'first_name',
-    'last_name',
-    'birthdate',
-    'report_subject',
-    'country',
-    'phone',
-    'email',
-    'is_visible',
-])]
+
+#[Fillable(['username', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -34,21 +26,5 @@ class User extends Authenticatable
             'password' => 'hashed',
 
         ];
-    }
-
-    public function details(): HasOne
-    {
-        return $this->hasOne(UserDetail::class)->withDefault();
-    }
-
-    #[Scope]
-    protected function visible(Builder $query): void
-    {
-        $query->where('is_visible', true);
-    }
-
-    public static function membersCount(): int
-    {
-        return static::query()->visible()->count();
     }
 }

@@ -6,65 +6,18 @@ import 'flatpickr/dist/flatpickr.min.css'
 import 'flatpickr/dist/themes/dark.css'
 import 'intl-tel-input/dist/css/intlTelInput.css'
 import intlTelInput from 'intl-tel-input/intlTelInputWithUtils'
+import request from './request'
 
 const MAX_PHOTO_KB = 3072
 
 Alpine.data('steps', (initData) => ({
+  ...request(initData),
   currentStep: initData.currentStep,
   countMembers: initData.countMembers,
   sharingData: initData.sharingData,
   errors: {},
   sending: false,
   hasPhoto: false,
-
-  get (url) {
-    return this.request(url, { method: 'GET' })
-  },
-
-  post (event) {
-    const form = event.target
-    return this.request(form.action, { method: 'POST', body: new FormData(form) })
-  },
-
-  async request (url, options) {
-    if (this.sending) return
-    this.sending = true
-    this.errors = {}
-
-    try {
-      const response = await fetch(url, {
-        ...options,
-        headers: { 'Accept': 'application/json' },
-      })
-
-      if (response.status === 409) {
-        return
-      }
-
-      const data = await response.json()
-
-      if (response.status === 422) {
-        this.errors = data.errors ?? {}
-        return
-      }
-
-      if (response.ok) {
-        this.setResult(data)
-      }
-    } catch (error) {
-      console.error(error)
-    } finally {
-      this.sending = false
-    }
-  },
-
-  setResult (data) {
-    for (const field of Object.keys(initData)) {
-      if (Object.hasOwn(data, field)) {
-        this[field] = data[field]
-      }
-    }
-  },
 
   choosePhoto (event) {
     const input = event.target
@@ -187,7 +140,7 @@ Alpine.data('pagination', () => ({
       const response = await fetch(url)
 
       if (!response.ok) {
-        this.error = "Loading error. Try again later, please"
+        this.error = 'Loading error. Try again later, please'
         return
       }
 
@@ -203,6 +156,14 @@ Alpine.data('pagination', () => ({
     } finally {
       this.loading = false
     }
+  },
+}))
+
+Alpine.data('AdminLogin', () => ({
+  ...request(),
+
+  async login (event) {
+    await this.post(event)
   },
 }))
 

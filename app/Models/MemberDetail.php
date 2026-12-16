@@ -6,11 +6,12 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['user_id', 'company', 'position', 'about_me', 'path_to_photo'])]
-class UserDetail extends Model
+#[Fillable('path_to_photo', 'company', 'position', 'about_me')]
+class MemberDetail extends Model
 {
-    public function user(): BelongsTo
+    public function member(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 }
+

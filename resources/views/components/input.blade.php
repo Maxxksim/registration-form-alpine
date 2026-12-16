@@ -21,9 +21,9 @@
                 {{ $attributes->class($class) }}>{{ $value }}</textarea>
     @else
         <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" value="{{ $value }}"
-               @required($required) autocomplete="off"
+               @required($required)
                @if ($placeholder) placeholder="{{ $placeholder }}" @endif
                @if ($maxlength) maxlength="{{ $maxlength }}" @endif
-                {{ $attributes->class($class) }}>
+                {{ $attributes->merge(['autocomplete' => 'off'])->class($class) }}>
     @endif
 </x-field>

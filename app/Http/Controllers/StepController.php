@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\traits\UploadPhoto;
-use App\Http\Requests\UserDetailRequest;
-use App\Http\Requests\UserRequest;
-use App\Models\User;
+use App\Http\Requests\MemberDetailRequest;
+use App\Http\Requests\MemberRequest;
+use App\Models\Member;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -25,8 +25,8 @@ class StepController extends Controller
         return view('registration', [
             'currentStep' => $request->session()->get('currentStep', 'one'),
             'countries' => Countries::getNames('en'),
-            'userData' => $request->session()->get('userData'),
-            'countMembers' => User::membersCount(),
+            'memberData' => $request->session()->get('memberData'),
+            'countMembers' => Member::membersCount(),
             'initCountry' => $this->initCountry($request),
             'sharingData' => [
                 'text' => config('sharing.text'),
@@ -35,21 +35,21 @@ class StepController extends Controller
         ]);
     }
 
-    public function stepOne(UserRequest $request): JsonResponse
+    public function stepOne(MemberRequest $request): JsonResponse
     {
         $data = $request->validated();
-        $user = User::updateOrCreate(['email' => $data['email']], $data);
+        $member = Member::updateOrCreate(['email' => $data['email']], $data);
 
-        $request->session()->put(['currentStep' => 'two', 'userData' => $user->getAttributes()]);
+        $request->session()->put(['currentStep' => 'two', 'memberData' => $member->getAttributes()]);
 
         return response()->json(['currentStep' => 'two'], Response::HTTP_OK);
     }
 
-    public function stepTwo(UserDetailRequest $request): JsonResponse
+    public function stepTwo(MemberDetailRequest $request): JsonResponse
     {
-        $user = User::find($request->session()->get('userData')['id'] ?? null);
+        $member = Member::find($request->session()->get('memberData')['id'] ?? null);
 
-        if (!$user) {
+        if (!$member) {
             $request->session()->invalidate();
             $request->session()->regenerateToken();
             $request->session()->flash('error', 'We couldn\'t find your registration. Please pass the first step again.');
@@ -58,15 +58,15 @@ class StepController extends Controller
         }
 
         $data = $request->safe()->except('photo');
-        $data['path_to_photo'] = $this->uploadPhotoIfExists($request, $user->details?->path_to_photo);
+        $data['path_to_photo'] = $this->uploadPhotoIfExists($request, $member->details?->path_to_photo);
 
-        $user->details()->create($data);
+        $member->details()->create($data);
 
         $request->session()->put('currentStep', 'sharing');
 
         return response()->json([
             'currentStep' => 'sharing',
-            'countMembers' => User::membersCount(),
+            'countMembers' => Member::membersCount(),
         ], Response::HTTP_OK);
     }
 

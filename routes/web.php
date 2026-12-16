@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\AdminPanelController;
+use App\Http\Controllers\MemberController;
 use App\Http\Controllers\StepController;
-use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(StepController::class)->group(function () {
@@ -16,4 +18,7 @@ Route::controller(StepController::class)->group(function () {
     });
 });
 
-Route::get('/members', [UserController::class, 'index'])->name('members.index');
+Route::get('/members', [MemberController::class, 'index'])->name('members.index');
+Route::get('/admin/panel', [AdminPanelController::class, 'index'])->name('admin.panel');
+Route::get('/admin/login', [AdminAuthController::class, 'index'])->name('admin.login.index');
+Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login');
