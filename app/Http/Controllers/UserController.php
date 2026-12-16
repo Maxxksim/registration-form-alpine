@@ -15,7 +15,7 @@ class UserController extends Controller
         $members = User::visible()
             ->with('details')
             ->latest()
-            ->paginate(3)
+            ->paginate()
             ->through(fn (User $user) => (new UserResource($user))->resolve());
 
         return view('members', ['members' => $members]);

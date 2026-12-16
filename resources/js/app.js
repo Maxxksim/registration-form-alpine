@@ -171,5 +171,40 @@ Alpine.data('phoneInput', (country) => ({
   },
 }))
 
+Alpine.data('pagination', () => ({
+  loading: false,
+  error: '',
+
+  async loadMore (url, listId) {
+    if (this.loading) {
+      return
+    }
+
+    this.loading = true
+    this.error = ''
+
+    try {
+      const response = await fetch(url)
+
+      if (!response.ok) {
+        this.error = "Loading error. Try again later, please"
+        return
+      }
+
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html')
+      const list = page.querySelector(listId)
+      const loadMore = page.querySelector('#load-more')
+
+      this.$root.querySelector(listId).insertAdjacentHTML('beforeend', list.innerHTML)
+      this.$root.querySelector('#load-more').innerHTML = loadMore.innerHTML
+
+    } catch (e) {
+      this.error = e.message
+    } finally {
+      this.loading = false
+    }
+  },
+}))
+
 window.Alpine = Alpine
 Alpine.start()
