@@ -5,7 +5,7 @@
             <x-map/>
 
             <x-steps.first-step x-show="currentStep === 'one'" x-cloak
-                          :countries="$countries" :initCountry="$initCountry" :userData="$userData"/>
+                                :countries="$countries" :initCountry="$initCountry" :userData="$userData"/>
 
             <x-steps.second-step x-show="currentStep === 'two'" x-cloak :userData="$userData"/>
 

@@ -88,4 +88,11 @@ class StepController extends Controller
 
         return $initialCountry;
     }
+
+    public function back(Request $request): Response
+    {
+        $request->session()->put('currentStep', 'one');
+
+        return response()->json(['currentStep' => 'one']);
+    }
 }

@@ -1,7 +1,7 @@
 @props(['countries', 'initCountry', 'userData' => []])
 
-<form {{ $attributes }} @submit.prevent="submitRequest"
-      method="POST" action="{{ route('steps.one') }}"
+<form {{ $attributes }} @submit.prevent="post"
+      method="POST" action="{{ route('steps.one.store') }}"
       class="mt-10 grid grid-cols-[minmax(0,300px)] gap-5 items-end lg:grid-cols-[repeat(3,minmax(0,300px))]">
     @csrf
     <x-input name="first_name" label="First name" :maxlength="100"
@@ -31,7 +31,7 @@
 
     <button :disabled="sending"
             class="w-full h-11 rounded-md font-bold text-gray-700 bg-blue-200 hover:bg-blue-50
-            focus-visible:bg-blue-50 disabled:opacity-50 transition-colors">
+            focus-visible:bg-blue-50 disabled:opacity-50 transition-colors cursor-pointer">
         Next
     </button>
 </form>

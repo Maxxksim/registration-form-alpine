@@ -17,21 +17,30 @@ Alpine.data('steps', (initData) => ({
   sending: false,
   hasPhoto: false,
 
-  async submitRequest (event) {
-    if (this.sending) {
-      return
-    }
+  get (url) {
+    return this.request(url, { method: 'GET' })
+  },
 
+  post (event) {
     const form = event.target
+    return this.request(form.action, { method: 'POST', body: new FormData(form) })
+  },
+
+  async request (url, options) {
+    if (this.sending) return
     this.sending = true
     this.errors = {}
 
     try {
-      const response = await fetch(form.action, {
-        method: 'POST',
+      const response = await fetch(url, {
+        ...options,
         headers: { 'Accept': 'application/json' },
-        body: new FormData(form),
       })
+
+      if (response.status === 409) {
+        return
+      }
+
       const data = await response.json()
 
       if (response.status === 422) {
@@ -39,11 +48,9 @@ Alpine.data('steps', (initData) => ({
         return
       }
 
-      if(!response.ok) {
-        return
+      if (response.ok) {
+        this.setResult(data)
       }
-
-      this.setResult(data)
     } catch (error) {
       console.error(error)
     } finally {

@@ -10,7 +10,7 @@
             Share to Twitter
         </x-link-button>
 
-        <x-link-button :href="route('members.index')" variant="secondary">
+        <x-link-button type="button" :href="route('members.index')" variant="secondary">
             All members (<span x-text="countMembers"></span>)
         </x-link-button>
 
