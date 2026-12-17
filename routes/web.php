@@ -20,5 +20,8 @@ Route::controller(StepController::class)->group(function () {
 
 Route::get('/members', [MemberController::class, 'index'])->name('members.index');
 Route::get('/admin/panel', [AdminPanelController::class, 'index'])->name('admin.panel');
-Route::get('/admin/login', [AdminAuthController::class, 'index'])->name('admin.login.index');
-Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login');
+
+Route::middleware('guest')->group(function () {
+    Route::get('/admin/login', [AdminAuthController::class, 'index'])->name('admin.login.index');
+    Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login');
+});

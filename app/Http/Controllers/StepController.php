@@ -52,7 +52,7 @@ class StepController extends Controller
         if (!$member) {
             $request->session()->invalidate();
             $request->session()->regenerateToken();
-            $request->session()->flash('error', 'We couldn\'t find your registration. Please pass the first step again.');
+            $request->session()->flash('message', 'We couldn\'t find your registration. Please pass the first step again.');
 
             return response()->json([], Response::HTTP_CONFLICT);
         }

@@ -22,8 +22,6 @@ export default (initData = {}) => ({
         headers: { Accept: 'application/json', ...options.headers },
       })
 
-      if (response.status === 409) return
-
       if (response.redirected) {
         window.location.assign(response.url)
         return
@@ -32,13 +30,16 @@ export default (initData = {}) => ({
       const data = await response.json()
 
       if (response.status === 422) {
-        this.errors = data.errors ?? {}
+        this.errors = data.errors
         return
       }
 
-      if (response.ok) {
-        this.setResult(data)
+      if (!response.ok) {
+        this.showError(data.message)
+        return
       }
+
+      this.setResult(data)
     } catch (error) {
       console.error(error)
     } finally {
@@ -53,4 +54,8 @@ export default (initData = {}) => ({
       }
     }
   },
+
+  showError (message) {
+    window.dispatchEvent(new CustomEvent('error-message', { detail: { message } }))
+  }
 })

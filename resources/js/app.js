@@ -140,7 +140,7 @@ Alpine.data('pagination', () => ({
       const response = await fetch(url)
 
       if (!response.ok) {
-        this.error = 'Loading error. Try again later, please'
+        this.error = 'Loading error-message.blade.php. Try again later, please'
         return
       }
 
