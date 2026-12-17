@@ -9,6 +9,18 @@ import intlTelInput from 'intl-tel-input/intlTelInputWithUtils'
 import request from './request'
 import photo from './photo.js'
 
+import markerIcon from 'leaflet/dist/images/marker-icon.png'
+import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png'
+import markerShadow from 'leaflet/dist/images/marker-shadow.png'
+
+delete L.Icon.Default.prototype._getIconUrl
+
+L.Icon.Default.mergeOptions({
+  iconUrl: markerIcon,
+  iconRetinaUrl: markerIcon2x,
+  shadowUrl: markerShadow,
+})
+
 
 
 Alpine.data('steps', (initData) => ({
