@@ -1,11 +1,11 @@
 @props(['countries', 'initCountry', 'memberData' => []])
 <div {{ $attributes->class('flex flex-col items-center w-full') }}>
-    <div class="self-start mt-3">
+    <div class="self-start mt-3 mb-3">
         To participate in the conference, please fill out the form:
     </div>
 
     <form @submit.prevent="post(@js(route('steps.one.store')), new FormData($event.target))" method="POST"
-          class="relative mt-10 mb-5 grid grid-cols-[minmax(0,300px)] gap-5 items-end lg:grid-cols-[repeat(3,minmax(0,300px))]"
+          class="relative mt-10 mb-5 grid grid-cols-[minmax(0,300px)] md:grid-cols-[repeat(2,minmax(0,300px))] gap-5 items-end lg:grid-cols-[repeat(3,minmax(0,300px))]"
           x-on:input="delete errors[$event.target.name]"
           x-on:change="delete errors[$event.target.name]">
         @csrf
@@ -23,7 +23,7 @@
         <x-input type="textarea" name="report_subject" label="Report subject" :maxlength="255"
                  :value="$memberData['report_subject'] ?? ''"/>
 
-        <x-input placeholder="Select your country" type="select" name="country" label="Country">
+        <x-input class="invalid:text-gray-400 [&>option]:bg-gray-800 [&>option]:text-gray-400" placeholder="Select your country" type="select" name="country" label="Country">
             @foreach ($countries as $countryName)
                 <option value="{{ $countryName }}"
                         @selected(($memberData['country'] ?? '') === $countryName)>
