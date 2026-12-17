@@ -168,12 +168,14 @@ Alpine.data('AdminLogin', () => ({
   ...request(),
 
   async login (event) {
-    await this.post(event)
+    await this.post(event.target.action, new FormData(event.target))
   },
 }))
 
 Alpine.data('member', (initData = {}) => ({
   ...initData,
+  ...request(),
+  removeConfirming: false,
 
   edit () {
     const data = Object.fromEntries(Object.keys(initData).map(key => [key, this[key]]))
@@ -185,7 +187,23 @@ Alpine.data('member', (initData = {}) => ({
     if (updatedMember.id === this.id) {
       Object.assign(this, updatedMember)
     }
-  }
+  },
+
+  async toggleVisibility () {
+    const data = await this.patch(this.$root.dataset.visibilityUrl, { is_visible: !this.is_visible })
+
+    if (data) {
+      Object.assign(this, data)
+    }
+  },
+
+  async remove () {
+    const data = await this.delete(this.$root.dataset.deleteUrl)
+
+    if (data) {
+      this.$root.remove()
+    }
+  },
 }))
 
 Alpine.data('memberEditor', () => ({
@@ -211,7 +229,7 @@ Alpine.data('memberEditor', () => ({
   },
 
   async update (event) {
-    const data = await this.post(event)
+    const data = await this.post(event.target.action, new FormData(event.target))
 
     if (!data) {
       return

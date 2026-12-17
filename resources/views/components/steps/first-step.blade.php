@@ -4,8 +4,7 @@
         To participate in the conference, please fill out the form:
     </div>
 
-    <form {{ $attributes }} @submit.prevent="post"
-          method="POST" action="{{ route('steps.one.store') }}"
+    <form @submit.prevent="post(@js(route('steps.one.store')), new FormData($event.target))" method="POST"
           class="relative mt-10 mb-5 grid grid-cols-[minmax(0,300px)] gap-5 items-end lg:grid-cols-[repeat(3,minmax(0,300px))]">
         @csrf
         <div class="absolute -top-10 right-0 text-sm">
@@ -36,7 +35,7 @@
         <x-input type="email" name="email" label="Email" :maxlength="255"
                  :value="$memberData['email'] ?? ''"/>
 
-        <button :disabled="sending"
+        <button :disabled="sending" type="submit"
                 class="w-full h-11 rounded-md font-bold text-gray-700 bg-blue-200 hover:bg-blue-50
             focus-visible:bg-blue-50 disabled:opacity-50 transition-colors cursor-pointer">
             Next

@@ -6,9 +6,16 @@ export default (initData = {}) => ({
     return this.request(url, { method: 'GET' })
   },
 
-  post (event) {
-    const form = event.target
-    return this.request(form.action, { method: 'POST', body: new FormData(form) })
+  patch (url, body) {
+    return this.request(url, { method: 'PATCH', body: body })
+  },
+
+  post (url, body) {
+    return this.request(url, { method: 'POST', body: body })
+  },
+
+  delete (url, body) {
+    return this.request(url, { method: 'DELETE', body: body })
   },
 
   async request (url, options) {
@@ -16,10 +23,20 @@ export default (initData = {}) => ({
     this.sending = true
     this.errors = {}
 
+    const isFormData = options.body instanceof FormData
+    const headers = { Accept: 'application/json', ...options.headers }
+    let body = options.body
+
+    if (body && !isFormData) {
+      headers['Content-Type'] = 'application/json'
+      body = JSON.stringify(body)
+    }
+
     try {
       const response = await fetch(url, {
         ...options,
-        headers: { Accept: 'application/json', ...options.headers },
+        headers,
+        body,
       })
 
       if (response.redirected) {

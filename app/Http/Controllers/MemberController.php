@@ -41,7 +41,7 @@ class MemberController extends Controller
         }
         $member->delete();
 
-        return response()->json([], Response::HTTP_OK);
+        return response()->json(['id' => $member->id], Response::HTTP_OK);
     }
 
     public function update(Member $member, UpdateMemberRequest $updateMemberRequest): Response

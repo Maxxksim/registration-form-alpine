@@ -1,8 +1,9 @@
 @props(['memberData' => []])
 
-<form {{ $attributes }} @submit.prevent="post"
-      method="POST" action="{{ route('steps.two.store') }}" enctype="multipart/form-data"
-      class="mt-10 mb-5 grid grid-cols-[minmax(0,350px)] md:grid-cols-[repeat(2,minmax(0,350px))] gap-5 items-end lg:grid-cols-[repeat(3,minmax(0,350px))]">
+<form {{ $attributes }} @submit.prevent="post(@js(route('steps.two.store')), new FormData($event.target))"
+      method="POST"
+      class="mt-10 mb-5 grid grid-cols-[minmax(0,350px)]
+      md:grid-cols-[repeat(2,minmax(0,350px))] gap-5 items-end lg:grid-cols-[repeat(3,minmax(0,350px))]">
     @csrf
     <x-input name="company" label="Company" :required="false" :maxlength="255"
              :value="$memberData['company'] ?? ''"/>
