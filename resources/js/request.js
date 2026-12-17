@@ -40,6 +40,7 @@ export default (initData = {}) => ({
       }
 
       this.setResult(data)
+      return data
     } catch (error) {
       console.error(error)
     } finally {

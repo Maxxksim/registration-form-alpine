@@ -25,3 +25,9 @@ Route::middleware('guest')->group(function () {
     Route::get('/admin/login', [AdminAuthController::class, 'index'])->name('admin.login.index');
     Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login');
 });
+
+Route::middleware('auth')->group(function () {
+    Route::patch('/admin/members/{member}', [MemberController::class, 'update'])->name('admin.members.update');
+    Route::patch('/admin/members/{member}/visibility', [MemberController::class, 'switchVisibility'])->name('admin.members.visibility');
+    Route::delete('/admin/members/{member}', [MemberController::class, 'delete'])->name('admin.members.delete');
+});

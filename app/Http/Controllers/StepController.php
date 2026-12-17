@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\traits\UploadPhoto;
-use App\Http\Requests\MemberDetailRequest;
-use App\Http\Requests\MemberRequest;
+use App\Http\Requests\StepOneRequest;
+use App\Http\Requests\StepTwoRequest;
 use App\Models\Member;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\RedirectResponse;
@@ -35,7 +35,7 @@ class StepController extends Controller
         ]);
     }
 
-    public function stepOne(MemberRequest $request): JsonResponse
+    public function stepOne(StepOneRequest $request): JsonResponse
     {
         $data = $request->validated();
         $member = Member::updateOrCreate(['email' => $data['email']], $data);
@@ -45,7 +45,7 @@ class StepController extends Controller
         return response()->json(['currentStep' => 'two'], Response::HTTP_OK);
     }
 
-    public function stepTwo(MemberDetailRequest $request): JsonResponse
+    public function stepTwo(StepTwoRequest $request): JsonResponse
     {
         $member = Member::find($request->session()->get('memberData')['id'] ?? null);
 
@@ -58,9 +58,9 @@ class StepController extends Controller
         }
 
         $data = $request->safe()->except('photo');
-        $data['path_to_photo'] = $this->uploadPhotoIfExists($request, $member->details?->path_to_photo);
+        $data['path_to_photo'] = $this->uploadPhotoIfExists($request, $member->path_to_photo);
 
-        $member->details()->create($data);
+        $member->update($data);
 
         $request->session()->put('currentStep', 'sharing');
 

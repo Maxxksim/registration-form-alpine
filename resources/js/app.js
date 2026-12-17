@@ -121,6 +121,11 @@ Alpine.data('phoneInput', (country) => ({
     phoneInput.addEventListener('input', updateHiddenInput)
     phoneInput.addEventListener('countrychange', updateHiddenInput)
     iti.promise.then(updateHiddenInput)
+
+    window.addEventListener('set-phone', (event) => {
+      iti.setNumber(event.detail || '')
+      updateHiddenInput()
+    })
   },
 }))
 
@@ -164,6 +169,56 @@ Alpine.data('AdminLogin', () => ({
 
   async login (event) {
     await this.post(event)
+  },
+}))
+
+Alpine.data('member', (initData = {}) => ({
+  ...initData,
+
+  edit () {
+    const data = Object.fromEntries(Object.keys(initData).map(key => [key, this[key]]))
+
+    this.$dispatch('edit-member', { url: this.$root.dataset.updateUrl, data })
+  },
+
+  refresh (updatedMember) {
+    if (updatedMember.id === this.id) {
+      Object.assign(this, updatedMember)
+    }
+  }
+}))
+
+Alpine.data('memberEditor', () => ({
+  ...request(),
+  open: false,
+  action: '',
+  currentData: {},
+
+  show ({ url, data }) {
+    this.action = url
+    this.currentData = data
+    this.errors = {}
+    this.open = true
+    this.$dispatch('set-phone', data.phone)
+  },
+
+  close () {
+    this.open = false
+
+    if (this.$refs.photo) {
+      this.$refs.photo.value = ''
+    }
+  },
+
+  async update (event) {
+    const data = await this.post(event)
+
+    if (!data) {
+      return
+    }
+
+    this.$dispatch('member-updated', data)
+    this.close()
   },
 }))
 

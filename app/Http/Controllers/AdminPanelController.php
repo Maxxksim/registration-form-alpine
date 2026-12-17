@@ -17,9 +17,7 @@ class AdminPanelController extends Controller
             return redirect(route('admin.login.index'));
         }
 
-        $members = Member::visible()
-            ->with('details')
-            ->latest()
+        $members = Member::latest()
             ->paginate()
             ->through(fn (Member $member) => (new MemberResource($member))->resolve());
 

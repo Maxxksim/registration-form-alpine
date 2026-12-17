@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable([
     'first_name',
@@ -16,15 +15,14 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
     'country',
     'phone',
     'email',
+    'company',
+    'position',
+    'about_me',
+    'path_to_photo',
     'is_visible',
 ])]
 class Member extends Model
 {
-    public function details(): HasOne
-    {
-        return $this->hasOne(MemberDetail::class)->withDefault();
-    }
-
     #[Scope]
     protected function visible(Builder $query): void
     {

@@ -12,18 +12,9 @@ class MemberResource extends JsonResource
     {
         return [
             'full_name' => "$this->first_name $this->last_name",
-            'photo_url' => $this->getPhotoUrl(),
+            'photo_url' => $this->path_to_photo ? asset(Storage::url($this->path_to_photo)) : asset('images/default/default-photo.webp'),
             'report_subject' => $this->report_subject,
             'email' => $this->email,
         ];
-    }
-
-    private function getPhotoUrl(): string
-    {
-        if ($pathToPhoto = $this->details->path_to_photo) {
-            return asset(Storage::url($pathToPhoto));
-        }
-
-        return asset('images/default/default-photo.webp');
     }
 }
