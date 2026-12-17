@@ -14,7 +14,7 @@
               class="w-full max-w-3xl rounded-md border-2 border-gray-600 bg-gray-800 p-5">
             @csrf
 
-            <div class="grid gap-x-6 gap-y-8 md:grid-cols-2">
+            <div class="grid gap-x-6 gap-y-8 justify-center sm:grid-cols-2">
                 <div class="flex flex-col gap-8">
                     <x-input name="first_name" label="First name" maxlength="100" x-model="currentData.first_name"/>
                     <x-input name="last_name" label="Last name" maxlength="100" x-model="currentData.last_name"/>

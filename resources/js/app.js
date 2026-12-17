@@ -52,7 +52,9 @@ Alpine.data('leafletMap', () => ({
 }))
 
 Alpine.data('datePicker', () => ({
+
   init () {
+    this.$el.classList.add('max-w-[400px]')
     flatpickr(this.$el, {
       dateFormat: 'Y-m-d',
       maxDate: 'today',
@@ -68,7 +70,7 @@ Alpine.data('phoneInput', (country) => ({
       customPlaceholder: () => 'Enter your number',
       classNames: {
         input: 'border rounded-md w-full px-3 py-2 text-white bg-gray-800',
-        container: 'w-full block z-20',
+        container: 'w-full block z-20 max-w-[400px]',
         selectedDialCode: 'text-white',
         countrySelector: 'bg-white text-black ',
       },
