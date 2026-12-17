@@ -5,7 +5,9 @@
     </div>
 
     <form @submit.prevent="post(@js(route('steps.one.store')), new FormData($event.target))" method="POST"
-          class="relative mt-10 mb-5 grid grid-cols-[minmax(0,300px)] gap-5 items-end lg:grid-cols-[repeat(3,minmax(0,300px))]">
+          class="relative mt-10 mb-5 grid grid-cols-[minmax(0,300px)] gap-5 items-end lg:grid-cols-[repeat(3,minmax(0,300px))]"
+          x-on:input="delete errors[$event.target.name]"
+          x-on:change="delete errors[$event.target.name]">
         @csrf
         <div class="absolute -top-10 right-0 text-sm">
             Fields marked with <span class="text-red-500">*</span> are required.
