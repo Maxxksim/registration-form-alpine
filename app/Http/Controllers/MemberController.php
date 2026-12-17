@@ -10,6 +10,7 @@ use App\Models\Member;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
 class MemberController extends Controller
@@ -26,7 +27,7 @@ class MemberController extends Controller
         return view('members', ['members' => $members]);
     }
 
-    public function switchVisibility(Member $member, Request $request): Response
+    public function switchVisibility(Member $member, Request $request): JsonResponse
     {
         $member->is_visible = $request->validate(['is_visible' => ['required', 'boolean']])['is_visible'];
         $member->save();
@@ -34,7 +35,7 @@ class MemberController extends Controller
         return response()->json(['is_visible' => $member->is_visible], Response::HTTP_OK);
     }
 
-    public function delete(Member $member): Response
+    public function delete(Member $member): JsonResponse
     {
         if ($member->path_to_photo) {
             Storage::disk('public')->delete($member->path_to_photo);
@@ -44,7 +45,7 @@ class MemberController extends Controller
         return response()->json(['id' => $member->id], Response::HTTP_OK);
     }
 
-    public function update(Member $member, UpdateMemberRequest $updateMemberRequest): Response
+    public function update(Member $member, UpdateMemberRequest $updateMemberRequest): JsonResponse
     {
         $validatedData = $updateMemberRequest->safe()->except('photo');
         $validatedData['path_to_photo'] = $this->uploadPhotoIfExists($updateMemberRequest, $member->path_to_photo);

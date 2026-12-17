@@ -12,9 +12,9 @@ Route::controller(StepController::class)->group(function () {
 
 
     Route::prefix('register/steps')->name('steps.')->group(function () {
-        Route::post('/one', 'stepOne')->name('one.store');
-        Route::post('/two', 'stepTwo')->name('two.store');
-        Route::get('/back', 'back')->name('back');
+        Route::post('/one', 'stepOne')->middleware('step:one')->name('one.store');
+        Route::post('/two', 'stepTwo')->middleware('step:two')->name('two.store');
+        Route::get('/back', 'back')->middleware('step:two')->name('back');
     });
 });
 

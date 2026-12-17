@@ -51,6 +51,11 @@ export default (initData = {}) => ({
         return
       }
 
+      if (data.redirect) {
+        window.location.assign(data.redirect)
+        return
+      }
+
       if (!response.ok) {
         this.showError(data.message)
         return

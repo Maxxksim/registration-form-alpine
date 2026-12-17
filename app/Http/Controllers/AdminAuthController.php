@@ -7,12 +7,13 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
-use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\JsonResponse;
+
 
 
 class AdminAuthController extends Controller
 {
-    public function login(AdminAuthRequest $request): Response
+    public function login(AdminAuthRequest $request): JsonResponse | RedirectResponse
     {
         if (Auth::attempt($request->validated())) {
             $request->session()->regenerate();

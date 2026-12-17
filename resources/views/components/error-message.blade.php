@@ -18,6 +18,6 @@
      x-show="visible"
      x-cloak
      x-transition.opacity
-     class="fixed top-4 z-50 w-full max-w-md text-red-700 bg-red-50 border border-red-200 rounded-md ml-5 p-3 shadow animate-pulse"
+     class="fixed top-4 z-50 w-full max-w-md text-red-700 bg-red-50 border border-red-200 rounded-md ml-5 p-3 shadow"
      x-text="message">
 </div>

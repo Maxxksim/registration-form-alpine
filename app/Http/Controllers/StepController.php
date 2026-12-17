@@ -45,16 +45,16 @@ class StepController extends Controller
         return response()->json(['currentStep' => 'two'], Response::HTTP_OK);
     }
 
-    public function stepTwo(StepTwoRequest $request): JsonResponse
+    public function stepTwo(StepTwoRequest $request): JsonResponse | RedirectResponse
     {
         $member = Member::find($request->session()->get('memberData')['id'] ?? null);
 
         if (!$member) {
             $request->session()->invalidate();
             $request->session()->regenerateToken();
-            $request->session()->flash('message', 'We couldn\'t find your registration. Please pass the first step again.');
+            $request->session()->flash('error', "We couldn't find your registration. Please, try to pass the first step again.");
 
-            return response()->json([], Response::HTTP_CONFLICT);
+            return response()->json(['redirect' => route('index.show')]);
         }
 
         $data = $request->safe()->except('photo');
@@ -89,7 +89,7 @@ class StepController extends Controller
         return $initialCountry;
     }
 
-    public function back(Request $request): Response
+    public function back(Request $request): JsonResponse
     {
         $request->session()->put('currentStep', 'one');
 
