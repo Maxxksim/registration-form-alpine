@@ -13,9 +13,26 @@ services:
       test: [ 'CMD', 'mysqladmin', 'ping', '-p${DB_PASSWORD}' ]
       retries: 3
       timeout: 5s
+
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
     ports:
-      - "3306:3306"
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - db_data:/app/db_data
+      - caddy_data:/data
+      - caddy_config:/config
+    command: >
+      sh -c "touch /app/db_data/database.sqlite &&
+      php artisan migrate --force &&
+      exec frankenphp run --config /etc/frankenphp/Caddyfile --adapter caddyfile"
 
 volumes:
   db_data:
+  caddy_data:
+  caddy_config:
 
