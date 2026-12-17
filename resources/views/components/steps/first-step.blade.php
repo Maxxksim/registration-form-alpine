@@ -1,9 +1,15 @@
 @props(['countries', 'initCountry', 'memberData' => []])
+<div class="self-start mt-3">
+    To participate in the conference, please fill out the form:
+</div>
 
 <form {{ $attributes }} @submit.prevent="post"
       method="POST" action="{{ route('steps.one.store') }}"
-      class="mt-10 grid grid-cols-[minmax(0,300px)] gap-5 items-end lg:grid-cols-[repeat(3,minmax(0,300px))]">
+      class="relative mt-10 mb-5 grid grid-cols-[minmax(0,300px)] gap-5 items-end lg:grid-cols-[repeat(3,minmax(0,300px))]">
     @csrf
+    <div class="absolute -top-10 right-0 text-sm">
+        Fields marked with <span class="text-red-500">*</span> are required.
+    </div>
     <x-input name="first_name" label="First name" :maxlength="100"
              :value="$memberData['first_name'] ?? ''"/>
 

@@ -5,7 +5,7 @@
         focus-visible:outline-none focus-visible:border-purple-500 focus-visible:ring-1 focus-visible:ring-purple-500';
 @endphp
 
-<x-field :name="$name" :label="$label">
+<x-field :name="$name" :label="$label" :required="$required">
     @if ($type === 'select')
         <select id="{{ $name }}" name="{{ $name }}" @required($required)
                 {{ $attributes->class($class) }}>

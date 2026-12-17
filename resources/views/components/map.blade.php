@@ -1,1 +1,1 @@
-<div class="h-100 max-w-400 w-full mx-5 mt-5 border-2 rounded-md" x-data="leafletMap"></div>
+<div class="h-100 max-w-400 w-full mx-5 mt-3 border-2 rounded-md" x-data="leafletMap"></div>
