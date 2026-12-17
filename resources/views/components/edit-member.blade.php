@@ -42,9 +42,25 @@
 
                     <div class="flex flex-col items-center gap-3">
                         <img :src="currentData.photo_url" alt="Current photo" class="h-20 w-20 rounded-md object-cover">
-                        <x-input name="photo" label="Upload new photo" type="file" accept="image/*"
-                                 :required="false" x-ref="photo"/>
+                        <div class="relative">
+                            <x-input type="file" name="photo" label="Upload new photo" :required="false"
+                                     accept="image/png,image/jpeg,image/webp"
+                                     x-ref="photo"
+                                     @change="choosePhoto($event)"
+                                     class="pr-12 file:mr-3 file:rounded file:border-0
+                                     file:bg-gray-600 file:px-3 file:py-1 file:text-gray-100"
+                                     x-ref="photo"/>
+
+                            <button type="button" x-show="hasPhoto" x-cloak aria-label="Remove photo"
+                                    @click="cancelPhoto()"
+                                    class="absolute bottom-1 right-0 z-20 text-red-400 hover:text-red-300
+                                transition-colors w-11 h-11 flex items-center justify-center">
+                                <x-cancel-btn/>
+                            </button>
+                        </div>
                     </div>
+
+
                 </div>
             </div>
 

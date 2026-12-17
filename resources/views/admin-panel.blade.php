@@ -76,7 +76,7 @@
 
                                 <x-item class="flex flex-col items-center justify-start gap-4 text-xs font-bold">
                                     <button type="button" @click="edit()"
-                                            class="w-11 h-11 hover:scale-110 cursor-pointer m-3
+                                            class="w-11 h-11 hover:scale-110 cursor-pointer
                                                    bg-gray-600 hover:bg-gray-600 text-gray-100 rounded-sm">Edit
                                     </button>
                                     <div class="relative w-11 h-11">

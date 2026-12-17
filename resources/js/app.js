@@ -7,60 +7,27 @@ import 'flatpickr/dist/themes/dark.css'
 import 'intl-tel-input/dist/css/intlTelInput.css'
 import intlTelInput from 'intl-tel-input/intlTelInputWithUtils'
 import request from './request'
+import photo from './photo.js'
 
-const MAX_PHOTO_KB = 3072
+
 
 Alpine.data('steps', (initData) => ({
   ...request(initData),
+  ...photo(),
   currentStep: initData.currentStep,
   countMembers: initData.countMembers,
   sharingData: initData.sharingData,
   errors: {},
   sending: false,
-  hasPhoto: false,
-
-  choosePhoto (event) {
-    const input = event.target
-    const file = input.files[0] ?? null
-
-    if (file && file.size > MAX_PHOTO_KB * 1024) {
-      this.rejectPhoto(input, `The photo must not be greater than ${MAX_PHOTO_KB} kilobytes.`)
-      return
-    }
-    this.errors.photo = ''
-
-    if (file) {
-      this.hasPhoto = true
-      return
-    }
-    this.hasPhoto = false
-  }
-  ,
-
-  rejectPhoto (input, message) {
-    input.value = ''
-    this.hasPhoto = false
-    this.errors.photo = message
-  }
-  ,
-
-  cancelPhoto () {
-    this.$refs.photo.value = ''
-    this.hasPhoto = false
-    this.errors.photo = ''
-  }
-  ,
 
   get sharingFacebookUrl () {
     return 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(this.sharingData.url)
-  }
-  ,
+  },
 
   get sharingTwitterUrl () {
     return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(this.sharingData.text)
       + '&url=' + encodeURIComponent(this.sharingData.url)
-  }
-  ,
+  },
 
 }))
 
@@ -208,6 +175,7 @@ Alpine.data('member', (initData = {}) => ({
 
 Alpine.data('memberEditor', () => ({
   ...request(),
+  ...photo(),
   open: false,
   action: '',
   currentData: {},
