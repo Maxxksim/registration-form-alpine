@@ -1,4 +1,4 @@
-<div {{ $attributes->merge(['class' => 'border-2 border-gray-600 w-full h-full min-w-0 p-3 max-w-[450px] mx-auto md:max-w-full
- border-0! md:border-2!']) }}>
+<div {{ $attributes->merge(['class' => 'border-gray-600 w-full h-full min-w-0  max-w-[450px]
+    mx-auto md:max-w-full p-3 lg:rounded-none lg:border-2']) }}>
     {{ $slot }}
 </div>

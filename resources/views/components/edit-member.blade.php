@@ -18,7 +18,7 @@
                 <div class="flex flex-col gap-8">
                     <x-input name="first_name" label="First name" maxlength="100" x-model="currentData.first_name"/>
                     <x-input name="last_name" label="Last name" maxlength="100" x-model="currentData.last_name"/>
-                    <x-datepicker name="birthdate" label="Birthdate" x-model="currentData.birthdate"/>
+                    <x-datepicker name="birthdate" label="Birthdate"/>
                     <x-input name="report_subject" label="Report subject" maxlength="255"
                              x-model="currentData.report_subject"/>
 

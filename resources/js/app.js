@@ -55,9 +55,13 @@ Alpine.data('datePicker', () => ({
 
   init () {
     this.$el.classList.add('max-w-[400px]')
-    flatpickr(this.$el, {
+    const picker = flatpickr(this.$el, {
       dateFormat: 'Y-m-d',
       maxDate: 'today',
+    })
+
+    window.addEventListener('set-birthdate', (event) => {
+      picker.setDate(event.detail || '')
     })
   },
 }))
@@ -188,6 +192,7 @@ Alpine.data('memberEditor', () => ({
     this.errors = {}
     this.open = true
     this.$dispatch('set-phone', data.phone)
+    this.$dispatch('set-birthdate', data.birthdate)
   },
 
   close () {
@@ -199,7 +204,7 @@ Alpine.data('memberEditor', () => ({
   },
 
   async update (event) {
-    const data = await this.post(event.target.action, new FormData(event.target))
+    const data = await this.patch(event.target.action, new FormData(event.target))
 
     if (!data) {
       return
