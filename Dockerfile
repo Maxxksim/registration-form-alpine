@@ -14,7 +14,7 @@ FROM dunglas/frankenphp:1-php8.4
 
 WORKDIR /app
 
-RUN install-php-extensions zip pdo_mysql gd
+RUN install-php-extensions zip pdo_mysql gd intl
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
