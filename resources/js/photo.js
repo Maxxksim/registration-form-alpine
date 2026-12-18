@@ -2,7 +2,6 @@ const MAX_PHOTO_KB = 3072
 export default () => ({
   hasPhoto: false,
 
-
   cancelPhoto () {
     this.$refs.photo.value = ''
     this.hasPhoto = false
@@ -30,5 +29,5 @@ export default () => ({
     input.value = ''
     this.hasPhoto = false
     this.errors.photo = message
-  },
+  }
 })

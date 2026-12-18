@@ -18,10 +18,8 @@ delete L.Icon.Default.prototype._getIconUrl
 L.Icon.Default.mergeOptions({
   iconUrl: markerIcon,
   iconRetinaUrl: markerIcon2x,
-  shadowUrl: markerShadow,
+  shadowUrl: markerShadow
 })
-
-
 
 Alpine.data('steps', (initData) => ({
   ...request(initData),
@@ -37,9 +35,9 @@ Alpine.data('steps', (initData) => ({
   },
 
   get sharingTwitterUrl () {
-    return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(this.sharingData.text)
-      + '&url=' + encodeURIComponent(this.sharingData.url)
-  },
+    return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(this.sharingData.text) +
+      '&url=' + encodeURIComponent(this.sharingData.url)
+  }
 
 }))
 
@@ -51,16 +49,16 @@ Alpine.data('leafletMap', () => ({
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map)
 
     L.marker(coords)
       .addTo(map)
       .bindTooltip('7060 Hollywood Blvd, Los Angeles, CA', {
         permanent: true,
-        direction: 'top',
+        direction: 'top'
       })
-  },
+  }
 }))
 
 Alpine.data('datePicker', () => ({
@@ -69,13 +67,13 @@ Alpine.data('datePicker', () => ({
     this.$el.classList.add('max-w-[400px]')
     const picker = flatpickr(this.$el, {
       dateFormat: 'Y-m-d',
-      maxDate: 'today',
+      maxDate: 'today'
     })
 
     window.addEventListener('set-birthdate', (event) => {
       picker.setDate(event.detail || '')
     })
-  },
+  }
 }))
 
 Alpine.data('phoneInput', (country) => ({
@@ -88,9 +86,9 @@ Alpine.data('phoneInput', (country) => ({
         input: 'border rounded-md w-full px-3 py-2 text-white bg-gray-800',
         container: 'w-full block z-20 max-w-[400px]',
         selectedDialCode: 'text-white',
-        countrySelector: 'bg-white text-black ',
+        countrySelector: 'bg-white text-black '
       },
-      formatAsYouType: true,
+      formatAsYouType: true
     })
 
     const hiddenPhoneInput = document.createElement('input')
@@ -111,7 +109,7 @@ Alpine.data('phoneInput', (country) => ({
       iti.setNumber(event.detail || '')
       updateHiddenInput()
     })
-  },
+  }
 }))
 
 Alpine.data('pagination', () => ({
@@ -140,13 +138,12 @@ Alpine.data('pagination', () => ({
 
       this.$root.querySelector(listId).insertAdjacentHTML('beforeend', list.innerHTML)
       this.$root.querySelector('#load-more').innerHTML = loadMore.innerHTML
-
     } catch (e) {
       this.error = e.message
     } finally {
       this.loading = false
     }
-  },
+  }
 }))
 
 Alpine.data('AdminLogin', () => ({
@@ -154,7 +151,7 @@ Alpine.data('AdminLogin', () => ({
 
   async login (event) {
     await this.post(event.target.action, new FormData(event.target))
-  },
+  }
 }))
 
 Alpine.data('member', (initData = {}) => ({
@@ -188,7 +185,7 @@ Alpine.data('member', (initData = {}) => ({
     if (data) {
       this.$root.remove()
     }
-  },
+  }
 }))
 
 Alpine.data('memberEditor', () => ({
@@ -224,7 +221,7 @@ Alpine.data('memberEditor', () => ({
 
     this.$dispatch('member-updated', data)
     this.close()
-  },
+  }
 }))
 
 window.Alpine = Alpine

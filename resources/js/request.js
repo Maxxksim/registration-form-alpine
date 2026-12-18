@@ -7,15 +7,15 @@ export default (initData = {}) => ({
   },
 
   patch (url, body) {
-    return this.request(url, { method: 'PATCH', body: body })
+    return this.request(url, { method: 'PATCH', body })
   },
 
   post (url, body) {
-    return this.request(url, { method: 'POST', body: body })
+    return this.request(url, { method: 'POST', body })
   },
 
   delete (url, body) {
-    return this.request(url, { method: 'DELETE', body: body })
+    return this.request(url, { method: 'DELETE', body })
   },
 
   async request (url, options) {
@@ -36,7 +36,7 @@ export default (initData = {}) => ({
       const response = await fetch(url, {
         ...options,
         headers,
-        body,
+        body
       })
 
       if (response.redirected) {
