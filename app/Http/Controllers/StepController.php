@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\traits\UploadPhoto;
@@ -45,11 +47,11 @@ class StepController extends Controller
         return response()->json(['currentStep' => 'two'], Response::HTTP_OK);
     }
 
-    public function stepTwo(StepTwoRequest $request): JsonResponse | RedirectResponse
+    public function stepTwo(StepTwoRequest $request): JsonResponse|RedirectResponse
     {
         $member = Member::find($request->session()->get('memberData')['id'] ?? null);
 
-        if (!$member) {
+        if (! $member) {
             $request->session()->invalidate();
             $request->session()->regenerateToken();
             $request->session()->flash('error', "We couldn't find your registration. Please, try to pass the first step again.");
@@ -81,7 +83,7 @@ class StepController extends Controller
     private function initCountry(Request $request)
     {
         try {
-            $initialCountry = Cache::remember("initCountryFor:{$request->ip()}", now()->addDay(), fn() => Http::timeout(3)->get("https://ipapi.co/{$request->ip()}/json")->json('country_code'));
+            $initialCountry = Cache::remember("initCountryFor:{$request->ip()}", now()->addDay(), fn () => Http::timeout(3)->get("https://ipapi.co/{$request->ip()}/json")->json('country_code'));
         } catch (ConnectionException) {
             $initialCountry = 'US';
         }

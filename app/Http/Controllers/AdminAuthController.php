@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AdminAuthRequest;
@@ -9,11 +11,9 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
-
-
 class AdminAuthController extends Controller
 {
-    public function login(AdminAuthRequest $request): JsonResponse | RedirectResponse
+    public function login(AdminAuthRequest $request): JsonResponse|RedirectResponse
     {
         if (Auth::attempt($request->validated())) {
             $request->session()->regenerate();

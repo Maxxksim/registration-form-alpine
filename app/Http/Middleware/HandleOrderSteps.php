@@ -16,7 +16,7 @@ class HandleOrderSteps
     {
         $currentStep = $request->session()->get('currentStep');
 
-        if (!$currentStep) {
+        if (! $currentStep) {
             $currentStep = 'one';
             $request->session()->put('currentStep', $currentStep);
         }

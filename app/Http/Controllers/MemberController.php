@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\traits\UploadPhoto;
 use App\Http\Requests\UpdateMemberRequest;
-use App\Http\Resources\MemberResource;
 use App\Http\Resources\AdminPanel\MemberResource as AdminPanelMemberResource;
+use App\Http\Resources\MemberResource;
 use App\Models\Member;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -22,7 +24,7 @@ class MemberController extends Controller
         $members = Member::visible()
             ->latest()
             ->paginate()
-            ->through(fn(Member $member) => (new MemberResource($member))->resolve());
+            ->through(fn (Member $member) => (new MemberResource($member))->resolve());
 
         return view('members', ['members' => $members]);
     }

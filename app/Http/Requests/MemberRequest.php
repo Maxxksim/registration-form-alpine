@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
@@ -29,7 +31,7 @@ class MemberRequest extends FormRequest
     {
         return [
             'phone.phone' => 'Please enter a valid phone number.',
-            'country.in' => 'The selected country does not exist.'
+            'country.in' => 'The selected country does not exist.',
         ];
     }
 }

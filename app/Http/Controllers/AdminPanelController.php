@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Resources\AdminPanel\MemberResource;
@@ -13,7 +15,7 @@ class AdminPanelController extends Controller
 {
     public function index(): RedirectResponse|View
     {
-        if (!Auth::check()) {
+        if (! Auth::check()) {
             return redirect(route('admin.login.index'));
         }
 

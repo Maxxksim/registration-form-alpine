@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
-
 use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
-
 
 class StepOneRequest extends MemberRequest
 {

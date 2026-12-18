@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminPanelController;
 use App\Http\Controllers\MemberController;
@@ -9,7 +11,6 @@ use Illuminate\Support\Facades\Route;
 Route::controller(StepController::class)->group(function () {
     Route::get('/', 'index')->name('index.show');
     Route::get('/register/start', 'startOver')->name('start.over');
-
 
     Route::prefix('register/steps')->name('steps.')->group(function () {
         Route::post('/one', 'stepOne')->middleware('step:one')->name('one.store');
