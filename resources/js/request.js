@@ -64,7 +64,7 @@ export default (initData = {}) => ({
       this.setResult(data)
       return data
     } catch (error) {
-      console.error(error)
+      this.showError('Something went wrong. Please, try again later.')
     } finally {
       this.sending = false
     }
@@ -79,6 +79,6 @@ export default (initData = {}) => ({
   },
 
   showError (message) {
-    window.dispatchEvent(new CustomEvent('error-message', { detail: { message } }))
+    this.$dispatch('error-message', { message })
   }
 })
